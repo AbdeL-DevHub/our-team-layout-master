@@ -281,6 +281,8 @@ color:rgb(231, 231, 231);
   .card-sophia {
     grid-column: 4 / 5;
     grid-row: 1 / 2;
+     border-top-right-radius: 25px;
+    overflow: clip;
   }
 
   .card-ethan {
@@ -302,4 +304,6 @@ color:rgb(231, 231, 231);
     grid-column: 1 / 2;
     grid-row: 2 / 3;
   }
+
+ 
 }
