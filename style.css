@@ -1,0 +1,305 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* outline: 2px solid red; */
+}
+
+:root {
+  --liam: #c1b6f8;
+  --sophia: #edadd2;
+  --ethan: #9cc4f8;
+  --isabella: #f8d8b1;
+  --noah: #86e7d4;
+  --bg-color: #f3f4f6;
+}
+
+a {
+  text-decoration: none;
+  color: rgb(31, 31, 31);
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  font-size: 62.5%;
+  font-family: "inter";
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  padding: 0;
+}
+
+.author-info {
+  font-size: 0.7rem;
+  text-align: center;
+  margin-block-start: 1.6rem;
+  margin-block-end:1.6rem;
+  color: rgb(55, 65, 81);
+}
+
+.author-info a {
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.member-info h2 {
+  font-size: 1.5rem;
+}
+
+.section-header {
+  color: black;
+  grid-area: section-header;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  padding-inline: 2rem;
+  padding-block-start: 1.5rem;
+  padding-block-end: 5rem;
+  background: url(resources/Background_decor.svg);
+  background-repeat: no-repeat;
+}
+
+.section-label {
+  color: rgb(1, 132, 240);
+  font-size: clamp(1.05rem, 3vw, 60ch);
+}
+
+.section-label ~ h1 {
+  font-size: 2.5rem;
+}
+
+.section-label ~ h1 + p {
+  font-size: 0.9rem;
+  color: rgb(31, 31, 31);
+  line-height: 1.3;
+}
+
+.team-section {
+  background-color: hsl(from var(--bg-color) h s 95%);
+  margin-inline: 1rem;
+  margin-block: 1.5rem;
+  border-radius: 25px;
+}
+
+.team-layout {
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  grid-template-areas:
+    "section-header"
+    "card-liam"
+    "card-sophia"
+    "card-ethan"
+    "card-isabella"
+    "card-noah"
+    "all-members";
+  color: white;
+  justify-items: center;
+  
+}
+
+.team-card {
+  display: grid;
+  position: relative;
+  line-height:2;
+}
+
+.team-card h2{
+font-size:1.2rem;
+color:rgb(231, 231, 231);
+}
+
+.team-card p {
+  font-size:0.9rem;
+  color:rgb(206, 206, 206);
+}
+.team-card::after {
+  content: "";
+  position: absolute;
+  inset: 0; 
+  background: linear-gradient(to top, rgb(0 0 0 / 0.85), transparent 40%);
+  pointer-events: none;
+}
+
+.member-info {
+  position: relative;
+  z-index: 1;                    
+}
+
+.team-card > * {
+  grid-area: 1 / 1;
+  align-content: end;
+}
+
+.team-card img {
+  max-width: 100%;
+}
+
+.card-liam {
+  display: grid;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 5%, var(--liam), var(--liam));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  grid-area: card-liam;
+}
+
+.card-sophia {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 5%,var(--sophia), var(--sophia), var(--sophia));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  grid-area: card-sophia;
+}
+.card-ethan {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 5%, var(--ethan), var(--ethan), var(--ethan));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  grid-area: card-ethan;
+}
+
+.card-isabella {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 5%, var(--isabella), var(--isabella));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  grid-area: card-isabella;
+}
+.card-noah {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 5%, var(--noah), var(--noah));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  grid-area: card-noah;
+}
+
+.all-members {
+  grid-area: all-members;
+  align-self: end;
+  justify-self: start;
+  padding-inline-start: 2rem;
+  padding-block-end: 1.8rem;
+  font-weight: 600;
+}
+
+.see-all {
+  color: rgb(66, 66, 66);
+}
+
+.member-info {
+  padding-inline-start: 2rem;
+  padding-block-end: 3rem;
+}
+
+@media (min-width: 768px) {
+  .team-layout {
+    grid-template-areas:
+    "section-header section-header section-header"
+    "card-liam card-sophia card-ethan"
+    "all-members card-isabella card-noah";
+    overflow: clip;
+  }
+
+  .section-label {
+    font-size:0.9rem;
+  }
+
+  .section-label ~ h1+p {
+    max-width: 50ch;
+    color:#414141;
+    
+  }
+
+  .section-header {
+    justify-self: start;
+    background: url(resources/Background_decor.svg);
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    
+  }
+
+  .member-info  {
+   padding:0;
+   padding-inline-start:1rem;
+   padding-block-end:1rem;
+   line-height:1.7;
+  }
+
+  .member-info h2 {
+    font-size:1rem;
+    color:#f8f8f8;
+  }
+   .member-info p {
+    font-size:0.8rem;
+    color: rgb(235, 235, 235);
+  }
+
+  .see-all {
+  font-size:0.8rem;
+}
+
+.card-noah {                      /* whichever card sits in the top-left */
+  border-bottom-right-radius: 25px;
+  overflow: clip;
+}
+
+}
+
+@media (min-width: 1307px) {
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .team-section {
+    width: min(100% - 2rem, 1200px);
+    margin-inline:auto;
+    margin-block: auto;
+  }
+
+  .team-layout {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .card-liam{
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+  }
+
+  .card-sophia {
+    grid-column: 4 / 5;
+    grid-row: 1 / 2;
+  }
+
+  .card-ethan {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+  
+  .card-isabella {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+  }
+
+  .card-noah {
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+  }
+
+  .all-members {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+}
